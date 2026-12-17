@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Outlier AI – Train the Next Generation of AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+         :root {
+            --bg: #f7fbfc;
+            --bg-card: #ffffff;
+            --text: #102a35;
+            --text-muted: #58717a;
+            --accent: #087f91;
+            --accent-hover: #056273;
+            --success: #087f91;
+            --border: #d8e8eb;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: linear-gradient(135deg, #f7fbfc 0%, #f7fbfc 68%, #fff5f5 100%);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        
+        header {
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.94);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+        
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            gap: 18px;
+        }
+        
+        .logo {
+            display: block;
+            width: 118px;
+            height: 48px;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+        
+        .logo-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .nav-links a,
+        .account-actions .btn {
+            white-space: nowrap;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.05s ease;
+        }
+        
+        .btn:hover {
+            background: var(--accent-hover);
+            text-decoration: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            text-decoration: none;
+        }
+        /* Hero */
+        
+        .hero {
+            position: relative;
+            padding: 80px 0 60px;
+            text-align: center;
+            background-image: linear-gradient(rgba(247, 251, 252, 0.78), rgba(255, 245, 245, 0.78)), url("image.jpeg");
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 24px;
+            font-size: 1.05rem;
+        }
+        
+        .hero-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 28px;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            min-width: 160px;
+            text-align: center;
+        }
+        
+        .stat-card strong {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+        
+        .stat-card span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        /* Sections */
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 750px;
+        }
+        /* Tasks grid */
+        
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .tasks-heading {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        
+        .tasks-heading .section-subtitle {
+            margin-bottom: 0;
+        }
+        
+        .task-count {
+            flex: 0 0 auto;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .task-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        
+        .task-search {
+            min-width: 190px;
+            flex: 1;
+            padding: 11px 13px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: inherit;
+        }
+        
+        .task-filter {
+            padding: 11px 13px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: inherit;
+        }
+        
+        .task-card.is-hidden {
+            display: none;
+        }
+        
+        .task-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(16, 42, 53, 0.04);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        
+        .task-brand-colors {
+            display: flex;
+            height: 5px;
+            margin: -22px -22px 8px;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .task-brand-colors span {
+            flex: 1;
+        }
+        
+        .brand-cyan {
+            background: #15c6d4;
+        }
+        
+        .brand-blue {
+            background: #1673d1;
+        }
+        
+        .brand-teal {
+            background: #087f91;
+        }
+        
+        .brand-pink {
+            background: #f5a5b4;
+        }
+        
+        .task-card:hover {
+            border-color: #8ccbd2;
+            box-shadow: 0 14px 32px rgba(16, 42, 53, 0.09);
+            transform: translateY(-2px);
+        }
+        
+        .task-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        
+        .task-card h3 {
+            font-family: 'Space Grotesk', 'DM Sans', sans-serif;
+        }
+        
+        .task-type {
+            display: inline-flex;
+            width: fit-content;
+            padding: 5px 8px;
+            color: var(--accent);
+            background: #e5f5f6;
+            border-radius: 5px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+        
+        .task-card h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+        
+        .task-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            flex: 1;
+        }
+        
+        .task-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .task-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 3px;
+        }
+        
+        .task-location {
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+        }
+        
+        .task-location strong {
+            color: var(--text);
+            font-weight: 700;
+        }
+        
+        .task-tag {
+            padding: 4px 7px;
+            color: var(--text-muted);
+            background: #f3f8f9;
+            border-radius: 4px;
+            font-size: 0.76rem;
+        }
+        
+        .rate {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        .task-card .btn {
+            width: 100%;
+            text-align: center;
+            margin-top: 8px;
+        }
+        /* How it works */
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        
+        .step-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+        
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Testimonials */
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+        
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        
+        .testimonial-card blockquote {
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+        
+        .testimonial-card cite {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-style: normal;
+        }
+        /* FAQ */
+        
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .faq-item h3 {
+            font-size: 1.02rem;
+            margin-bottom: 8px;
+        }
+        
+        .faq-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        /* Footer */
+        
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 28px 0 40px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 14px;
+        }
+        
+        .account-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .account-name {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .account-only {
+            display: none;
+        }
+        
+        body.is-authenticated .account-only {
+            display: block;
+        }
+        
+        body.is-authenticated .guest-only {
+            display: none;
+        }
+        
+        .dashboard {
+            border-top: 1px solid var(--border);
+            background: #edf7f8;
+        }
+        
+        .dashboard-header,
+        .balance-row,
+        .payments-toolbar,
+        .payment-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .balance-row {
+            align-items: stretch;
+            margin-top: 24px;
+        }
+        
+        .balance-card {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+        
+        .balance-card span,
+        .payment-row small {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+        
+        .balance-card strong {
+            display: block;
+            font-size: 2rem;
+            margin: 6px 0 4px;
+        }
+        
+        .payments-list {
+            margin-top: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .payment-row {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .payment-row:last-child {
+            border-bottom: 0;
+        }
+        
+        .payment-amount {
+            color: var(--success);
+            font-weight: 700;
+        }
+        
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(16, 42, 53, 0.62);
+        }
+        
+        .modal-backdrop.is-open {
+            display: flex;
+        }
+        
+        .modal {
+            width: min(100%, 440px);
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 26px;
+            position: relative;
+        }
+        
+        .modal h2 {
+            margin-bottom: 6px;
+        }
+        
+        .modal-copy {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        .modal label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 14px 0 6px;
+        }
+        
+        .modal input,
+        .modal select {
+            width: 100%;
+            padding: 11px 12px;
+            color: var(--text);
+            background: #f7fbfc;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: inherit;
+        }
+        
+        .modal .btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: none;
+            color: var(--text-muted);
+            border: 0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .form-switch {
+            border: 0;
+            background: none;
+            color: var(--accent);
+            cursor: pointer;
+            font: inherit;
+            margin-top: 14px;
+        }
+        
+        .form-message {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-top: 12px;
+        }
+        
+        .project-page {
+            display: none;
+            min-height: calc(100vh - 82px);
+            background: #edf7f8;
+        }
+        
+        .project-page.is-active {
+            display: block;
+        }
+        
+        body.project-mode main>section:not(.project-page) {
+            display: none;
+        }
+        
+        .workspace-topbar,
+        .workspace-meta,
+        .workspace-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .workspace-topbar {
+            margin-bottom: 28px;
+        }
+        
+        .workspace-label {
+            color: var(--accent);
+            font-size: 0.82rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        
+        .workspace-card {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 18px 45px rgba(16, 42, 53, 0.08);
+        }
+        
+        .workspace-card h1 {
+            margin: 8px 0 12px;
+            font-size: 2rem;
+        }
+        
+        .workspace-card p {
+            color: var(--text-muted);
+        }
+        
+        .workspace-prompt {
+            margin: 26px 0 18px;
+            padding: 20px;
+            background: #f7fbfc;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            color: var(--text);
+            font-size: 1.08rem;
+            font-weight: 650;
+        }
+        
+        .workspace-card textarea {
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            padding: 14px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font: inherit;
+        }
+        
+        .workspace-meta {
+            margin: 18px 0;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .workspace-actions {
+            justify-content: flex-end;
+            margin-top: 18px;
+        }
+        
+        .task-feedback {
+            min-height: 24px;
+            margin-top: 14px;
+            color: var(--success);
+            font-weight: 650;
+        }
+        
+        .annotation-media {
+            margin: 22px 0 18px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #102a35;
+        }
+        
+        .annotation-image,
+        .annotation-video {
+            display: block;
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+        }
+
+        .annotation-video {
+            aspect-ratio: 16 / 9;
+            background: #102a35;
+        }
+
+        .annotation-caption {
+            margin-top: -10px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        
+        .annotation-controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 16px 0;
+        }
+        
+        .annotation-controls label {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 650;
+        }
+        
+        .annotation-controls input,
+        .annotation-controls select {
+            width: 100%;
+            margin-top: 5px;
+            padding: 9px 10px;
+            color: var(--text);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font: inherit;
+        }
+        
+        @media (max-width: 760px) {
+            .workspace-topbar,
+            .workspace-meta,
+            .workspace-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .workspace-card {
+                padding: 22px;
+            }
+            .annotation-controls {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            .container {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            .nav {
+                align-items: flex-start;
+                flex-wrap: wrap;
+                padding: 10px 0;
+            }
+            .logo {
+                width: 96px;
+                height: 40px;
+            }
+            .nav-links {
+                order: 3;
+                flex-basis: 100%;
+                gap: 18px;
+                overflow-x: auto;
+                padding: 2px 0 5px;
+                scrollbar-width: thin;
+            }
+            .account-actions {
+                margin-left: auto;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                gap: 6px;
+            }
+            .account-actions .btn {
+                padding: 8px 12px;
+                font-size: 0.86rem;
+            }
+            .balance-row,
+            .dashboard-header,
+            .payments-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .account-name {
+                display: none;
+            }
+            .payment-row {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+            .hero {
+                padding: 56px 0 42px;
+            }
+            .hero-stats {
+                gap: 10px;
+            }
+            .stat-card {
+                flex: 1 1 130px;
+                min-width: 0;
+            }
+            .hero .btn {
+                margin: 5px 0 0 !important;
+            }
+            .workspace-card h1 {
+                font-size: 1.6rem;
+            }
+            .workspace-prompt {
+                font-size: 1rem;
+                padding: 16px;
+            }
+            .annotation-image,
+            .annotation-video {
+                max-height: 260px;
+            }
+            .tasks-heading,
+            .task-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+            .task-search,
+            .task-filter {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <a class="logo" href="#" aria-label="Outlier home">
+                <img class="logo-image" src="image.jpeg" alt="Outlier" />
+            </a>
+            <nav class="nav-links">
+                <a href="#tasks">Tasks</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="account-actions">
+                <span class="account-name account-only" id="accountName"></span>
+                <a href="#payments" class="btn btn-outline account-only">Payments</a>
+                <button class="btn btn-outline account-only" id="signOutButton" type="button">Sign out</button>
+                <button class="btn guest-only" data-auth-action="open" type="button">Sign in</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <h1>Become the expert that AI learns from</h1>
+                <p>
+                    Join thousands of MA/PhD holders, graduates, and domain experts working as AI trainers. Work flexibly from anywhere, on real projects that shape the next generation of AI.
+                </p>
+                <div>
+                    <a href="#tasks" class="btn">Browse Available Tasks</a>
+                    <a href="#how-it-works" class="btn btn-outline" style="margin-left: 10px;">How it works</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <strong>700K+</strong>
+                        <span>Experts onboarded</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>$500M+</strong>
+                        <span>Paid to experts</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>50+</strong>
+                        <span>Countries</span>
+                    </div>
+                    <div class="stat-card">
+                        <strong>4.1/5</strong>
+                        <span>Trustpilot rating</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Available Tasks -->
+        <section id="tasks">
+            <div class="container">
+                <div class="tasks-heading">
+                    <div>
+                        <span class="workspace-label">Expert opportunities</span>
+                        <h2 class="section-title">Available Tasks</h2>
+                        <p class="section-subtitle">Find flexible projects matched to your skills. New opportunities are added regularly.</p>
+                    </div>
+                    <span class="task-count" id="taskCount">4 opportunities</span>
+                </div>
+
+                <div class="task-toolbar" aria-label="Filter available tasks">
+                    <input class="task-search" id="taskSearch" type="search" placeholder="Search projects or skills" aria-label="Search projects or skills" />
+                    <select class="task-filter" id="taskFilter" aria-label="Filter by category">
+                        <option value="all">All categories</option>
+                        <option value="reasoning">Reasoning & STEM</option>
+                        <option value="coding">Coding</option>
+                        <option value="language">Language</option>
+                    </select>
+                    <select class="task-filter" aria-label="Sort tasks">
+                        <option>Recommended</option>
+                        <option>Highest rate</option>
+                        <option>Newest</option>
+                    </select>
+                </div>
+
+                <div class="tasks-grid">
+                    <!-- Project Aether -->
+                    <div class="task-card" data-category="reasoning" data-search="project aether ai reasoning trainer math cs physics image video annotation usa malaysia new york uk">
+                        <div class="task-brand-colors" aria-label="Outlier brand colors"><span class="brand-cyan"></span><span class="brand-blue"></span><span class="brand-teal"></span><span class="brand-pink"></span></div>
+                        <div class="task-card-top"><span class="task-type">Featured project</span><span class="task-tag">Remote</span></div>
+                        <h3>Project Aether – AI Reasoning Trainer</h3>
+                        <p>
+                            Create challenging prompts, grade model outputs, and design rubrics to improve reasoning in large language models. Ideal for experts in math, CS, physics, or quantitative fields.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$17.00 / hr</span>
+                            <span>Flexible schedule</span>
+                        </div>
+                        <div class="task-details"><span class="task-tag">Reasoning</span><span class="task-tag">Image & video</span><span class="task-tag">Beginner friendly</span></div>
+                        <div class="task-location"><strong>Available in:</strong> USA · Malaysia · New York · UK</div>
+                        <button class="btn task-action" data-project-id="aether" type="button">Start on Project Aether</button>
+                    </div>
+
+                    <!-- Example task 2 -->
+                    <div class="task-card" data-category="coding" data-search="code quality evaluator coding test cases languages usa malaysia new york uk">
+                        <div class="task-brand-colors" aria-label="Outlier brand colors"><span class="brand-blue"></span><span class="brand-teal"></span><span class="brand-pink"></span><span class="brand-cyan"></span></div>
+                        <div class="task-card-top"><span class="task-type">Coding</span><span class="task-tag">Flexible</span></div>
+                        <h3>Code Quality Evaluator</h3>
+                        <p>
+                            Review and rank AI-generated code snippets, write test cases, and provide detailed feedback to improve code correctness and style across multiple languages.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$15–$22 / hr</span>
+                            <span>Part-time</span>
+                        </div>
+                        <div class="task-details"><span class="task-tag">Python</span><span class="task-tag">JavaScript</span><span class="task-tag">Review</span></div>
+                        <div class="task-location"><strong>Available in:</strong> USA · Malaysia · New York · UK</div>
+                        <button class="btn task-action" data-project-id="coding" type="button">Start coding tasks</button>
+                    </div>
+
+                    <!-- Example task 3 -->
+                    <div class="task-card" data-category="language" data-search="language localization expert translations native language culture usa malaysia new york uk">
+                        <div class="task-brand-colors" aria-label="Outlier brand colors"><span class="brand-pink"></span><span class="brand-cyan"></span><span class="brand-blue"></span><span class="brand-teal"></span></div>
+                        <div class="task-card-top"><span class="task-type">Language</span><span class="task-tag">New</span></div>
+                        <h3>Language & Localization Expert</h3>
+                        <p>
+                            Write and evaluate prompts in your native language, check translations, and ensure cultural nuance and correctness in AI responses.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$14–$20 / hr</span>
+                            <span>Work anytime</span>
+                        </div>
+                        <div class="task-details"><span class="task-tag">Translation</span><span class="task-tag">Culture</span><span class="task-tag">Writing</span></div>
+                        <div class="task-location"><strong>Available in:</strong> USA · Malaysia · New York · UK</div>
+                        <button class="btn task-action" data-project-id="language" type="button">Start language tasks</button>
+                    </div>
+
+                    <!-- Example task 4 -->
+                    <div class="task-card" data-category="reasoning" data-search="stem problem writer math physics chemistry biology university usa malaysia new york uk">
+                        <div class="task-brand-colors" aria-label="Outlier brand colors"><span class="brand-teal"></span><span class="brand-pink"></span><span class="brand-cyan"></span><span class="brand-blue"></span></div>
+                        <div class="task-card-top"><span class="task-type">Reasoning & STEM</span><span class="task-tag">High demand</span></div>
+                        <h3>STEM Problem Writer</h3>
+                        <p>
+                            Design university-level problems and solutions in math, physics, chemistry, or biology to stress-test and improve AI models’ STEM capabilities.
+                        </p>
+                        <div class="task-meta">
+                            <span class="rate">$16–$25 / hr</span>
+                            <span>Flexible schedule</span>
+                        </div>
+                        <div class="task-details"><span class="task-tag">Math</span><span class="task-tag">Science</span><span class="task-tag">Problem solving</span></div>
+                        <div class="task-location"><strong>Available in:</strong> USA · Malaysia · New York · UK</div>
+                        <button class="btn task-action" data-project-id="stem" type="button">Start STEM tasks</button>
+                    </div>
+                </div>
+                <p class="form-message" id="taskEmptyState" hidden>No projects match those filters. Try a different search.</p>
+            </div>
+        </section>
+
+        <section id="project-workspace" class="project-page">
+            <div class="container">
+                <div class="workspace-topbar">
+                    <div>
+                        <span class="workspace-label">Project workspace</span>
+                        <h2 class="section-title" id="workspaceProjectTitle">Project workspace</h2>
+                    </div>
+                    <a class="btn btn-outline" href="#tasks">Back to tasks</a>
+                </div>
+
+                <div class="workspace-card">
+                    <div class="workspace-meta">
+                        <span id="workspaceTaskType">AI reasoning task</span>
+                        <span>Task <strong id="workspaceTaskNumber">1</strong> · <strong id="workspaceProjectRate">$17.00/hr</strong></span>
+                    </div>
+                    <h1 id="workspaceTaskTitle">Write a clear explanation</h1>
+                    <p>Start with image and video tasks, then continue with project-specific written tasks. Submit each task to keep your queue moving.</p>
+                    <div class="workspace-prompt" id="workspacePrompt"></div>
+                    <form id="workspaceForm">
+                        <div id="workspaceMedia"></div>
+                        <label for="workspaceResponse">Your response</label>
+                        <textarea id="workspaceResponse" required placeholder="Write your response here..."></textarea>
+                        <div class="workspace-actions">
+                            <button class="btn" type="submit">Submit and get next task</button>
+                        </div>
+                    </form>
+                    <p class="task-feedback" id="taskFeedback" role="status"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account payments -->
+        <section id="payments" class="dashboard account-only">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2 class="section-title">Payments</h2>
+                        <p class="section-subtitle">Track payments received from completed tasks and withdraw your available funds.</p>
+                    </div>
+                    <button class="btn" id="withdrawButton" type="button">Withdraw funds</button>
+                </div>
+                <div class="balance-row">
+                    <div class="balance-card"><span>Available to withdraw</span><strong id="availableBalance">$248.50</strong><span>Ready for your next payout</span></div>
+                    <div class="balance-card"><span>Total earned</span><strong id="totalEarned">$1,426.75</strong><span>Since joining Outlier</span></div>
+                    <div class="balance-card"><span>Next payout</span><strong>Friday</strong><span>Automatic payout enabled</span></div>
+                </div>
+                <p class="section-subtitle" id="earningsNote">Demo earnings increase after each active hour in a project workspace. Rate ranges use their midpoint; time counts only while this tab is visible.</p>
+                <div class="payments-list" id="paymentsList">
+                    <div class="payment-row">
+                        <div><strong>Project Aether</strong><small>Payment received · Aug 18, 2026</small></div><span class="payment-amount">+$136.00</span></div>
+                    <div class="payment-row">
+                        <div><strong>Code Quality Evaluator</strong><small>Payment received · Aug 11, 2026</small></div><span class="payment-amount">+$72.50</span></div>
+                    <div class="payment-row">
+                        <div><strong>Language & Localization</strong><small>Payment received · Aug 04, 2026</small></div><span class="payment-amount">+$40.00</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How it works</h2>
+                <p class="section-subtitle">
+                    Start earning in four simple steps. No prior AI experience required—just deep expertise in your field and strong communication skills.
+                </p>
+
+                <div class="steps">
+                    <div class="step-card">
+                        <span class="step-number">01</span>
+                        <h3>Create your profile</h3>
+                        <p>Sign up and tell us about your background, skills, and areas of expertise.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">02</span>
+                        <h3>Import & review skills</h3>
+                        <p>Connect your resume/LinkedIn and confirm your strongest domains for matching.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">03</span>
+                        <h3>Verify your identity</h3>
+                        <p>Complete a quick ID check to join a trusted community of experts.</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-number">04</span>
+                        <h3>Verify skills & start earning</h3>
+                        <p>Pass short skill screenings, get matched to projects like Aether, and start working.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Outlier experts growing their careers in tech & AI</h2>
+                <p class="section-subtitle">
+                    Real stories from people using Outlier to gain AI experience, earn extra income, and keep full control of their schedule.
+                </p>
+
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “Outlier is life changing for me. I have a lot more peace and I can work from anywhere whenever I want. I now have time for myself and hobbies without being tired.”
+                        </blockquote>
+                        <cite>— Enzo D., Language Specialist, Netherlands</cite>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “The work itself is fun. Every time you see a task, you learn something new. I just learned some cool Swiss recipes for apple fritters.”
+                        </blockquote>
+                        <cite>— Daliah B., Language Specialist, Germany</cite>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “I’ve worked on other platforms, but there is absolutely no support available. At Outlier, you’re really getting into an online community.”
+                        </blockquote>
+                        <cite>— Scott O., Generalist</cite>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <blockquote>
+                            “I view Outlier as a great opportunity to work flexibly, improve my skills, and earn more money at my own pace.”
+                        </blockquote>
+                        <cite>— Vaibhav, Coding Expert</cite>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <div class="container">
+                <h2 class="section-title">FAQs</h2>
+                <p class="section-subtitle">
+                    Common questions about qualifications, onboarding, project length, and flexibility.
+                </p>
+
+                <div class="faq-item">
+                    <h3>What qualifications do I need?</h3>
+                    <p>
+                        We look for domain expertise across many fields. Minimum qualifications typically require undergraduate-level expertise. Preferred: graduate students, master’s, or PhD holders in the relevant domain. Strong English communication skills are important.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What does the onboarding process look like?</h3>
+                    <p>
+                        Onboarding takes ~30–90 minutes: create your account, select expertise areas, complete skill screenings, and verify your identity. After general onboarding, you’ll do project-specific onboarding (varies by project).
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How long do projects last?</h3>
+                    <p>
+                        Project lengths vary based on customer needs. Once you finish a project, you can join additional ones. Many experts work across multiple projects over time.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>How much time should I expect to contribute?</h3>
+                    <p>
+                        You choose when, where, and how much you work. Earnings are based on the hours you contribute each week, with no minimum hour requirements.
+                    </p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>What do I need to apply?</h3>
+                    <p>
+                        A valid ID and mobile phone from your country of residence, a current resume highlighting your expertise, and a LinkedIn profile showing your education and work experience.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Apply CTA -->
+        <section id="apply">
+            <div class="container" style="text-align: center;">
+                <h2 class="section-title">Start earning as an AI trainer</h2>
+                <p class="section-subtitle" style="margin: 0 auto 20px;">
+                    Create your profile, get matched to projects like Project Aether ($17/hr), and start working on your own schedule.
+                </p>
+                <a href="#" class="btn">Create Your Profile</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-row">
+                <div>© 2026 Smart Ecosystems. All rights reserved.</div>
+                <div>
+                    <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Support</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="modal">
+            <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+            <h2 id="authTitle">Sign in to Outlier</h2>
+            <p class="modal-copy" id="authCopy">Access available tasks and manage your expert payments.</p>
+            <form id="authForm">
+                <label for="authEmail">Email address</label>
+                <input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+                <label for="authPassword">Password</label>
+                <input id="authPassword" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="At least 6 characters" />
+                <button class="btn" id="authSubmit" type="submit">Sign in</button>
+            </form>
+            <button class="form-switch" id="authModeButton" type="button">New here? Create an account</button>
+            <p class="form-message" id="authMessage" role="status"></p>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="withdrawModal" role="dialog" aria-modal="true" aria-labelledby="withdrawTitle">
+        <div class="modal">
+            <button class="modal-close" data-close-modal type="button" aria-label="Close">&times;</button>
+            <h2 id="withdrawTitle">Withdraw your funds</h2>
+            <p class="modal-copy">Available balance: <strong id="withdrawBalance">$248.50</strong></p>
+            <form id="withdrawForm">
+                <label for="withdrawAmount">Amount</label>
+                <input id="withdrawAmount" type="number" min="10" max="248.50" step="0.01" value="248.50" required />
+                <label for="withdrawMethod">Payout method</label>
+                <select id="withdrawMethod"><option>PayPal</option><option>Bank transfer</option><option>Payoneer</option></select>
+                <button class="btn" type="submit">Request withdrawal</button>
+            </form>
+            <p class="form-message" id="withdrawMessage" role="status"></p>
+        </div>
+    </div>
+
+    <script>
+        const authModal = document.getElementById('authModal');
+        const withdrawModal = document.getElementById('withdrawModal');
+        const authForm = document.getElementById('authForm');
+        const authModeButton = document.getElementById('authModeButton');
+        const authMessage = document.getElementById('authMessage');
+        let isCreateMode = false;
+        const earningHourMs = 60 * 60 * 1000;
+        function readStoredAmount(key, fallback) {
+            const value = localStorage.getItem(key);
+            if (value === null) return fallback;
+            const amount = Number(value);
+            return Number.isFinite(amount) && amount >= 0 ? amount : fallback;
+        }
+        let availableBalance = readStoredAmount('outlierAvailableBalance', 248.50);
+        let totalEarned = readStoredAmount('outlierTotalEarned', 1426.75);
+        let workspaceTaskNumber = 1;
+        let currentProjectId = '';
+        let lastWorkTick = 0;
+        const sharedVideo = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
+        const workspaceProjects = {
+            aether: {
+                title: 'Project Aether',
+                rate: '$17.00/hr',
+                hourlyRate: 17,
+                tasks: [{
+                    type: 'AI reasoning task',
+                    title: 'Explain a problem-solving strategy',
+                    prompt: 'Explain why breaking a complex problem into smaller steps can make it easier to solve. Include a simple example.'
+                }, {
+                    type: 'Image reasoning task',
+                    title: 'Describe the visual evidence',
+                    prompt: 'Describe the logo’s main shapes and colors. Separate what you can directly observe from what you infer.',
+                    kind: 'image',
+                    media: 'logo.jpeg',
+                    mediaAlt: 'Outlier logo: overlapping cyan, teal, and pink shapes above the word Outlier.',
+                    mediaCaption: 'Image for visual reasoning'
+                }, {
+                    type: 'Video reasoning task',
+                    title: 'Summarize the visible action',
+                    prompt: 'Watch the clip and describe the main visible change in order. Include an approximate timestamp and avoid guessing beyond the evidence.',
+                    kind: 'video',
+                    media: sharedVideo,
+                    mediaCaption: 'Short flower clip for action and sequence analysis'
+                }, {
+                    type: 'Response quality task',
+                    title: 'Check a logical conclusion',
+                    prompt: 'A student says: “All squares are rectangles, so all rectangles must be squares.” Explain the reasoning error clearly and briefly.'
+                }, {
+                    type: 'Rubric design task',
+                    title: 'Write a simple scoring rule',
+                    prompt: 'Write one clear criterion for judging whether an explanation is logically supported. Include what earns full credit.'
+                }, {
+                    type: 'Reasoning task',
+                    title: 'Compare two possible answers',
+                    prompt: 'One answer gives a correct result without showing steps; another shows clear reasoning but makes a small arithmetic error. Explain how you would compare their strengths.'
+                }],
+            },
+            coding: {
+                title: 'Code Quality Evaluator',
+                rate: '$15–$22/hr',
+                hourlyRate: 18.5,
+                tasks: [{
+                    type: 'Code review task',
+                    title: 'Review a function for edge cases',
+                    prompt: 'Review this pseudocode: `average(values) = sum(values) / count(values)`. Identify one important edge case and describe a safe, testable behavior for it.'
+                }, {
+                    type: 'Image accessibility task',
+                    title: 'Review an image for accessibility',
+                    prompt: 'Inspect the logo image as if it were an app asset. Describe a useful alternative text and one visual detail a UI test should verify.',
+                    kind: 'image',
+                    media: 'logo.jpeg',
+                    mediaAlt: 'Outlier logo with a cyan, teal, and pink mark and the word Outlier beneath it.',
+                    mediaCaption: 'Sample app asset for an accessibility review'
+                }, {
+                    type: 'Video test-design task',
+                    title: 'Turn a visible action into a test',
+                    prompt: 'Watch the clip and write a concise UI or playback test that would verify the visible action and its timing.',
+                    kind: 'video',
+                    media: sharedVideo,
+                    mediaCaption: 'Short clip for test-case design'
+                }, {
+                    type: 'Code quality task',
+                    title: 'Improve an unclear condition',
+                    prompt: 'A function accepts a user age but does not check missing, negative, or non-numeric values. List the validations you would add and why.'
+                }, {
+                    type: 'Test design task',
+                    title: 'Choose useful boundary tests',
+                    prompt: 'A function accepts integers from 1 through 100. Name three useful boundary tests and the expected result for each.'
+                }, {
+                    type: 'Code review task',
+                    title: 'Prioritize a review comment',
+                    prompt: 'A pull request has a typo in a comment and a possible null-value crash. Which issue should be addressed first, and what evidence would you include?'
+                }],
+            },
+            language: {
+                title: 'Language & Localization',
+                rate: '$14–$20/hr',
+                hourlyRate: 17,
+                tasks: [{
+                    type: 'Localization task',
+                    title: 'Make a message clearer',
+                    prompt: 'Rewrite “Your request could not be processed at this time” in a warm, plain-language tone. Keep the meaning and suggest a helpful next step.'
+                }, {
+                    type: 'Image localization task',
+                    title: 'Describe and localize image text',
+                    prompt: 'Describe the logo in your target language and explain how you would handle the brand name without changing its spelling.',
+                    kind: 'image',
+                    media: 'logo.jpeg',
+                    mediaAlt: 'Outlier logo with its brand name below a multicolor mark.',
+                    mediaCaption: 'Brand image for localization practice'
+                }, {
+                    type: 'Video captioning task',
+                    title: 'Write a concise video caption',
+                    prompt: 'Watch the clip and write a natural, concise caption in your target language. Include the order of visible actions without adding details that are not shown.',
+                    kind: 'video',
+                    media: sharedVideo,
+                    mediaCaption: 'Short clip for captioning and localization'
+                }, {
+                    type: 'Language quality task',
+                    title: 'Find ambiguity in a translation',
+                    prompt: 'Review the sentence “She saw the person with the telescope.” Explain its two possible meanings and rewrite it to express one meaning clearly.'
+                }, {
+                    type: 'Editing task',
+                    title: 'Preserve tone while shortening',
+                    prompt: 'Shorten “We are pleased to inform you that your application has been successfully received” while keeping it polite and clear.'
+                }, {
+                    type: 'Localization task',
+                    title: 'Spot a culture-specific phrase',
+                    prompt: 'Explain why “hit it out of the park” may not translate naturally for every audience. Suggest a clear alternative that preserves the intended praise.'
+                }],
+            },
+            stem: {
+                title: 'STEM Problem Writer',
+                rate: '$16–$25/hr',
+                hourlyRate: 20.5,
+                tasks: [{
+                    type: 'Mathematics task',
+                    title: 'Explain a proportional relationship',
+                    prompt: 'A recipe uses 2 cups of flour for every 3 cups of water. How much flour is needed for 9 cups of water? Show the reasoning.'
+                }, {
+                    type: 'Image observation task',
+                    title: 'Separate shape observations from claims',
+                    prompt: 'Identify the visible geometric shapes and colors in the logo. State only properties that can be supported by the image.',
+                    kind: 'image',
+                    media: 'logo.jpeg',
+                    mediaAlt: 'Logo made from overlapping curved shapes in cyan, teal, and pink.',
+                    mediaCaption: 'Image for visual observation practice'
+                }, {
+                    type: 'Science video task',
+                    title: 'Record a direct observation',
+                    prompt: 'Watch the clip and describe the visible motion in order. Include an approximate timestamp and distinguish observation from explanation.',
+                    kind: 'video',
+                    media: sharedVideo,
+                    mediaCaption: 'Short flower clip for observation practice'
+                }, {
+                    type: 'Scientific reasoning task',
+                    title: 'Design a fair comparison',
+                    prompt: 'You want to test whether a plant grows faster in sunlight or shade. Name the variable to change, two conditions to keep constant, and one measurement to record.'
+                }, {
+                    type: 'Physics reasoning task',
+                    title: 'Compare two motion claims',
+                    prompt: 'Two objects travel the same distance. Object A takes 2 seconds and object B takes 4 seconds. Which has the greater average speed, and by what factor?'
+                }, {
+                    type: 'Chemistry task',
+                    title: 'Explain a controlled experiment',
+                    prompt: 'A student heats sugar and observes a color change. Name one observation they can report directly and one additional measurement that would strengthen their conclusion.'
+                }],
+            },
+        };
+
+        Object.values(workspaceProjects).forEach((project) => {
+            project.tasks = [
+                ...project.tasks.filter((task) => task.kind === 'image'),
+                ...project.tasks.filter((task) => task.kind === 'video'),
+                ...project.tasks.filter((task) => !task.kind),
+            ];
+        });
+
+        function openModal(modal) {
+            modal.classList.add('is-open');
+            const firstInput = modal.querySelector('input');
+            if (firstInput) firstInput.focus();
+        }
+
+        function closeModals() {
+            authModal.classList.remove('is-open');
+            withdrawModal.classList.remove('is-open');
+        }
+
+        function updateAccount() {
+            const email = localStorage.getItem('outlierAccount');
+            document.body.classList.toggle('is-authenticated', Boolean(email));
+            document.getElementById('accountName').textContent = email || '';
+        }
+
+        function updatePayoutDisplays() {
+            document.getElementById('availableBalance').textContent = '$' + availableBalance.toFixed(2);
+            document.getElementById('totalEarned').textContent = '$' + totalEarned.toFixed(2);
+            document.getElementById('withdrawBalance').textContent = '$' + availableBalance.toFixed(2);
+            document.getElementById('withdrawAmount').max = availableBalance.toFixed(2);
+        }
+
+        function recordWorkTime(forceWhileHidden) {
+            if (!currentProjectId || !lastWorkTick) return;
+            if (document.hidden && !forceWhileHidden) {
+                lastWorkTick = 0;
+                return;
+            }
+
+            const project = workspaceProjects[currentProjectId];
+            const elapsed = Math.max(0, Date.now() - lastWorkTick);
+            lastWorkTick = document.hidden ? 0 : Date.now();
+            if (!elapsed) return;
+
+            const workKey = 'outlierWorkedMs-' + currentProjectId;
+            const accumulated = readStoredAmount(workKey, 0) + elapsed;
+            const completedHours = Math.floor(accumulated / earningHourMs);
+            localStorage.setItem(workKey, String(accumulated % earningHourMs));
+            if (!completedHours) return;
+
+            const earned = project.hourlyRate * completedHours;
+            availableBalance += earned;
+            totalEarned += earned;
+            localStorage.setItem('outlierAvailableBalance', String(availableBalance));
+            localStorage.setItem('outlierTotalEarned', String(totalEarned));
+            updatePayoutDisplays();
+        }
+
+        document.querySelectorAll('[data-auth-action="open"]').forEach((button) => button.addEventListener('click', () => openModal(authModal)));
+        const taskCards = Array.from(document.querySelectorAll('.task-card'));
+        const taskSearch = document.getElementById('taskSearch');
+        const taskFilter = document.getElementById('taskFilter');
+        const taskCount = document.getElementById('taskCount');
+        const taskEmptyState = document.getElementById('taskEmptyState');
+
+        function filterTasks() {
+            const searchTerms = taskSearch.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            const category = taskFilter.value;
+            let visibleTasks = 0;
+            taskCards.forEach((card) => {
+                const matchesCategory = category === 'all' || card.dataset.category === category;
+                const cardSearchText = card.dataset.search.replace(/&/g, 'and');
+                const matchesSearch = searchTerms.every((term) => cardSearchText.includes(term));
+                const isVisible = matchesCategory && matchesSearch;
+                card.classList.toggle('is-hidden', !isVisible);
+                if (isVisible) visibleTasks += 1;
+            });
+            taskCount.textContent = visibleTasks + (visibleTasks === 1 ? ' opportunity' : ' opportunities');
+            taskEmptyState.hidden = visibleTasks !== 0;
+        }
+
+        taskSearch.addEventListener('input', filterTasks);
+        taskFilter.addEventListener('change', filterTasks);
+        document.querySelectorAll('[data-close-modal]').forEach((button) => button.addEventListener('click', closeModals));
+        document.querySelectorAll('.modal-backdrop').forEach((modal) => modal.addEventListener('click', (event) => {
+            if (event.target === modal) closeModals();
+        }));
+        document.getElementById('signOutButton').addEventListener('click', () => {
+            localStorage.removeItem('outlierAccount');
+            updateAccount();
+            window.location.hash = 'tasks';
+        });
+        authModeButton.addEventListener('click', () => {
+            isCreateMode = !isCreateMode;
+            document.getElementById('authTitle').textContent = isCreateMode ? 'Create your expert account' : 'Sign in to Outlier';
+            document.getElementById('authSubmit').textContent = isCreateMode ? 'Create account' : 'Sign in';
+            authModeButton.textContent = isCreateMode ? 'Already have an account? Sign in' : 'New here? Create an account';
+            authMessage.textContent = '';
+        });
+        authForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const email = new FormData(authForm).get('email');
+            localStorage.setItem('outlierAccount', email);
+            updateAccount();
+            closeModals();
+            window.location.hash = 'tasks';
+        });
+
+        function createAnnotationField(labelText, control) {
+            const label = document.createElement('label');
+            label.textContent = labelText;
+            label.appendChild(control);
+            return label;
+        }
+
+        function createRequiredSelect(placeholder, options) {
+            const select = document.createElement('select');
+            select.required = true;
+            const firstOption = document.createElement('option');
+            firstOption.value = '';
+            firstOption.textContent = placeholder;
+            select.appendChild(firstOption);
+            options.forEach((text) => {
+                const option = document.createElement('option');
+                option.textContent = text;
+                select.appendChild(option);
+            });
+            return select;
+        }
+
+        function createProjectTask(projectId, taskNumber) {
+            if (projectId === 'aether') {
+                const evidenceItems = taskNumber + 2;
+                const minutesPerItem = taskNumber + 3;
+                return {
+                    type: 'AI reasoning task',
+                    title: 'Reasoning challenge ' + taskNumber,
+                    prompt: 'A review system checks ' + evidenceItems + ' pieces of evidence and spends ' + minutesPerItem + ' minutes on each. Calculate the total review time, show your steps, and state one assumption.'
+                };
+            }
+            if (projectId === 'coding') {
+                const minimum = taskNumber * 3;
+                const maximum = minimum + taskNumber + 4;
+                return {
+                    type: 'Code test-design task',
+                    title: 'Boundary test challenge ' + taskNumber,
+                    prompt: 'A function accepts integers from ' + minimum + ' through ' + maximum + ', inclusive. Propose three boundary-focused test inputs, include one invalid input, and state the expected result for each.'
+                };
+            }
+            if (projectId === 'language') {
+                const delayDays = taskNumber + 1;
+                return {
+                    type: 'Localization task',
+                    title: 'Customer message ' + taskNumber,
+                    prompt: 'Rewrite this notice in your target language using a calm, direct tone: “Order L-' + taskNumber + ' is delayed by ' + delayDays + ' days.” Preserve the order code and delay exactly.'
+                };
+            }
+            const ingredientA = taskNumber + 1;
+            const ingredientB = taskNumber + 4;
+            const scale = taskNumber + 2;
+            return {
+                type: 'STEM proportional reasoning task',
+                title: 'Proportional reasoning challenge ' + taskNumber,
+                prompt: 'A lab mixture uses ' + ingredientA + ' mL of solution A for every ' + ingredientB + ' mL of solution B. If solution A is scaled to ' + ingredientA * scale + ' mL, how much solution B is needed to keep the ratio constant? Show your calculation.'
+            };
+        }
+
+        function renderWorkspaceTask() {
+            const project = workspaceProjects[currentProjectId];
+            if (!project) return;
+            const task = workspaceTaskNumber <= project.tasks.length ?
+                project.tasks[workspaceTaskNumber - 1] :
+                createProjectTask(currentProjectId, workspaceTaskNumber);
+            document.getElementById('workspaceTaskType').textContent = task.type;
+            document.getElementById('workspaceTaskNumber').textContent = workspaceTaskNumber;
+            document.getElementById('workspaceTaskTitle').textContent = task.title;
+            document.getElementById('workspacePrompt').textContent = task.prompt;
+            const workspaceMedia = document.getElementById('workspaceMedia');
+            workspaceMedia.replaceChildren();
+            if (task.kind === 'image') {
+                const figure = document.createElement('figure');
+                const mediaFrame = document.createElement('div');
+                mediaFrame.className = 'annotation-media';
+                const image = document.createElement('img');
+                image.className = 'annotation-image';
+                image.src = task.media;
+                image.alt = task.mediaAlt;
+                image.onerror = () => {
+                    image.hidden = true;
+                    caption.textContent = 'The image could not be loaded. Please try the next task.';
+                };
+                mediaFrame.appendChild(image);
+                figure.appendChild(mediaFrame);
+                const caption = document.createElement('figcaption');
+                caption.className = 'annotation-caption';
+                caption.textContent = task.mediaCaption;
+                figure.appendChild(caption);
+                workspaceMedia.appendChild(figure);
+
+                const controls = document.createElement('div');
+                controls.className = 'annotation-controls';
+                const quality = document.createElement('input');
+                quality.type = 'text';
+                quality.placeholder = 'e.g. readable at this size';
+                quality.required = true;
+                const region = document.createElement('input');
+                region.type = 'text';
+                region.placeholder = 'e.g. centered';
+                region.required = true;
+                controls.appendChild(createAnnotationField('Subject', createRequiredSelect('Choose a subject', ['Logo or text', 'Shape or symbol', 'Background', 'Other'])));
+                controls.appendChild(createAnnotationField('Image quality', quality));
+                controls.appendChild(createAnnotationField('Location', region));
+                workspaceMedia.appendChild(controls);
+            } else if (task.kind === 'video') {
+                const figure = document.createElement('figure');
+                const mediaFrame = document.createElement('div');
+                mediaFrame.className = 'annotation-media';
+                const video = document.createElement('video');
+                video.className = 'annotation-video';
+                video.controls = true;
+                video.preload = 'metadata';
+                video.playsInline = true;
+                const source = document.createElement('source');
+                source.src = task.media;
+                source.type = 'video/mp4';
+                video.appendChild(source);
+                video.appendChild(document.createTextNode('Your browser does not support video playback.'));
+                mediaFrame.appendChild(video);
+                figure.appendChild(mediaFrame);
+                const caption = document.createElement('figcaption');
+                caption.className = 'annotation-caption';
+                caption.textContent = task.mediaCaption;
+                video.onerror = () => {
+                    caption.textContent = 'The video could not be loaded. Please try the next task.';
+                };
+                figure.appendChild(caption);
+                workspaceMedia.appendChild(figure);
+
+                const controls = document.createElement('div');
+                controls.className = 'annotation-controls';
+                const timestamp = document.createElement('input');
+                timestamp.type = 'text';
+                timestamp.placeholder = 'e.g. 00:04';
+                timestamp.required = true;
+                const confidence = createRequiredSelect('Choose confidence', ['High', 'Medium', 'Low']);
+                controls.appendChild(createAnnotationField('Timestamp', timestamp));
+                controls.appendChild(createAnnotationField('Visible action', createRequiredSelect('Choose an action', ['Movement begins', 'Object appears', 'Scene changes', 'Other'])));
+                controls.appendChild(createAnnotationField('Confidence', confidence));
+                workspaceMedia.appendChild(controls);
+            }
+            document.getElementById('workspaceResponse').value = '';
+            document.getElementById('taskFeedback').textContent = '';
+        }
+
+        function updateRoute() {
+            recordWorkTime(false);
+            const projectId = window.location.hash.slice(9);
+            const isProjectPage = Object.prototype.hasOwnProperty.call(workspaceProjects, projectId);
+            if (isProjectPage && !localStorage.getItem('outlierAccount')) {
+                window.location.hash = 'tasks';
+                openModal(authModal);
+                return;
+            }
+            currentProjectId = isProjectPage ? projectId : '';
+            lastWorkTick = isProjectPage && !document.hidden ? Date.now() : 0;
+            document.body.classList.toggle('project-mode', isProjectPage);
+            document.getElementById('project-workspace').classList.toggle('is-active', isProjectPage);
+            updatePayoutDisplays();
+            if (isProjectPage) {
+                document.getElementById('workspaceProjectTitle').textContent = workspaceProjects[projectId].title;
+                document.getElementById('workspaceProjectRate').textContent = workspaceProjects[projectId].rate;
+                renderWorkspaceTask();
+            }
+        }
+
+        document.querySelectorAll('.task-action').forEach((button) => button.addEventListener('click', () => {
+            if (!localStorage.getItem('outlierAccount')) {
+                openModal(authModal);
+                return;
+            }
+            workspaceTaskNumber = 1;
+            window.location.hash = 'project-' + button.dataset.projectId;
+        }));
+        document.getElementById('workspaceForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            workspaceTaskNumber += 1;
+            document.getElementById('taskFeedback').textContent = 'Submitted. Loading your next task...';
+            window.setTimeout(renderWorkspaceTask, 350);
+        });
+        document.getElementById('withdrawButton').addEventListener('click', () => {
+            recordWorkTime(false);
+            updatePayoutDisplays();
+            openModal(withdrawModal);
+        });
+        document.getElementById('withdrawForm').addEventListener('submit', (event) => {
+            event.preventDefault();
+            const amount = Number(document.getElementById('withdrawAmount').value);
+            if (amount < 10 || amount > availableBalance) {
+                document.getElementById('withdrawMessage').textContent = 'Enter an amount between $10 and your available balance.';
+                return;
+            }
+            availableBalance -= amount;
+            localStorage.setItem('outlierAvailableBalance', String(availableBalance));
+            updatePayoutDisplays();
+            document.getElementById('withdrawMessage').textContent = 'Withdrawal requested successfully.';
+            event.target.querySelector('button').disabled = true;
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                recordWorkTime(true);
+                lastWorkTick = 0;
+            } else if (currentProjectId) {
+                lastWorkTick = Date.now();
+            }
+        });
+        window.setInterval(() => recordWorkTime(false), 1000);
+        window.addEventListener('hashchange', updateRoute);
+        updateAccount();
+        updateRoute();
+        updatePayoutDisplays();
+    </script>
+</body>
+
+</html>
